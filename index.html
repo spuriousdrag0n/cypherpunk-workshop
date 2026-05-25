@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYPHERPUNK WORKSHOP — Dbaieh, Lebanon</title>
+<meta name="description" content="4 Saturdays. Live code. Real bots. Real markets. 20 seats. $600. July 4, Dbaieh Lebanon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #00ff41;
+  --green2: #00c896;
+  --green-dim: rgba(0,255,65,0.07);
+  --green-border: rgba(0,255,65,0.25);
+  --bg: #020602;
+  --bg2: #050d05;
+  --bg3: #0a160a;
+  --text: #c8ffc8;
+  --muted: #3a6b3a;
+  --border: #0f2b0f;
+  --red: #ff4444;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;line-height:1.6;overflow-x:hidden;cursor:crosshair}
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.15) 2px,rgba(0,0,0,0.15) 4px);pointer-events:none;z-index:9999}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,255,65,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,65,0.03) 1px,transparent 1px);background-size:32px 32px;pointer-events:none;z-index:0}
+.container{max-width:920px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+.venue-bar{background:var(--green-dim);border-bottom:1px solid var(--green-border);padding:8px 24px;text-align:center;font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--green);letter-spacing:0.1em;animation:flicker 8s infinite}
+@keyframes flicker{0%,95%,100%{opacity:1}96%{opacity:0.6}97%{opacity:1}98%{opacity:0.4}99%{opacity:1}}
+nav{position:sticky;top:0;z-index:100;background:rgba(2,6,2,0.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:920px;margin:0 auto;padding:0 24px;height:52px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'VT323',monospace;font-size:22px;color:var(--green);text-decoration:none;text-shadow:0 0 10px rgba(0,255,65,0.5)}
+.nav-links{display:flex;gap:28px}
+.nav-links a{font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--muted);text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--green)}
+.hero{min-height:100vh;display:flex;align-items:center;padding:80px 0 60px;position:relative}
+.hero-bg-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'VT323',monospace;font-size:260px;color:rgba(0,255,65,0.02);white-space:nowrap;pointer-events:none;user-select:none}
+.terminal-prompt{font-family:'Share Tech Mono',monospace;font-size:13px;color:var(--muted);margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.terminal-prompt::before{content:'> ';color:var(--green)}
+.blink{display:inline-block;width:10px;height:16px;background:var(--green);animation:blink 1s step-end infinite;vertical-align:middle;margin-left:4px}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.hero h1{font-family:'VT323',monospace;font-size:clamp(64px,12vw,130px);line-height:0.9;letter-spacing:0.02em;margin-bottom:10px;color:var(--green);text-shadow:0 0 40px rgba(0,255,65,0.3),0 0 80px rgba(0,255,65,0.1)}
+.hero h1 .dim{color:var(--muted)}
+.hero-sub-title{font-family:'VT323',monospace;font-size:clamp(28px,4vw,46px);color:var(--text);margin-bottom:32px;letter-spacing:0.05em}
+.hero-desc{font-size:18px;font-weight:500;color:var(--muted);max-width:540px;margin-bottom:40px;line-height:1.6}
+.stats-row{display:flex;gap:0;margin-bottom:44px;border:1px solid var(--border);overflow:hidden;max-width:520px}
+.stat-box{flex:1;padding:16px 20px;border-right:1px solid var(--border);background:var(--bg2)}
+.stat-box:last-child{border-right:none}
+.stat-val{font-family:'VT323',monospace;font-size:36px;color:var(--green);line-height:1;text-shadow:0 0 12px rgba(0,255,65,0.4)}
+.stat-key{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-top:2px}
+.cta-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;background:var(--green);color:#020602;font-family:'Share Tech Mono',monospace;font-size:14px;font-weight:700;padding:14px 32px;text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;transition:box-shadow 0.2s,transform 0.1s;border:none;cursor:crosshair}
+.btn-primary:hover{box-shadow:0 0 20px rgba(0,255,65,0.4),0 0 40px rgba(0,255,65,0.15);transform:translateY(-1px)}
+.cta-warn{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--muted);line-height:1.7}
+.cta-warn strong{color:var(--red)}
+.ticker{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:10px 0;overflow:hidden}
+.ticker-track{display:flex;gap:40px;animation:ticker 35s linear infinite;white-space:nowrap}
+.ticker-item{font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-shrink:0}
+.ticker-item .up{color:var(--green)}
+.ticker-item .sep{color:var(--border)}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+section{padding:80px 0;border-top:1px solid var(--border)}
+.sec-tag{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--green);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.sec-tag::before{content:'//';color:var(--muted)}
+.sec-title{font-family:'VT323',monospace;font-size:clamp(36px,5vw,60px);color:var(--text);line-height:1;margin-bottom:16px;letter-spacing:0.02em}
+.sec-body{font-size:16px;font-weight:500;color:var(--muted);max-width:580px;line-height:1.7;margin-bottom:40px}
+.days{display:flex;flex-direction:column;gap:2px}
+.day{background:var(--bg2);border:1px solid var(--border);transition:border-color 0.2s,box-shadow 0.2s}
+.day:hover{border-color:var(--green-border);box-shadow:inset 0 0 30px rgba(0,255,65,0.03)}
+.day-inner{display:flex}
+.day-num-col{width:80px;flex-shrink:0;border-right:1px solid var(--border);display:flex;align-items:center;justify-content:center;padding:24px 0;background:var(--bg3)}
+.day-num-txt{font-family:'VT323',monospace;font-size:42px;color:var(--green);text-shadow:0 0 12px rgba(0,255,65,0.4)}
+.day-body{padding:24px 28px;flex:1}
+.day-title{font-family:'VT323',monospace;font-size:28px;color:var(--text);margin-bottom:8px;letter-spacing:0.03em}
+.day-desc{font-size:14px;font-weight:500;color:var(--muted);line-height:1.7;margin-bottom:14px}
+.day-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-family:'Share Tech Mono',monospace;font-size:10px;padding:3px 10px;border:1px solid var(--border);color:var(--muted);letter-spacing:0.06em;text-transform:uppercase}
+.tag-live{border-color:rgba(0,255,65,0.3);color:var(--green);background:rgba(0,255,65,0.05)}
+.ldot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 1s step-end infinite;vertical-align:middle;margin-right:4px}
+.who-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.who-card{background:var(--bg2);border:1px solid var(--border);padding:28px;transition:border-color 0.2s}
+.who-card:hover{border-color:var(--green-border)}
+.who-glyph{font-family:'VT323',monospace;font-size:36px;color:var(--green);margin-bottom:12px;text-shadow:0 0 10px rgba(0,255,65,0.3)}
+.who-card h3{font-family:'Share Tech Mono',monospace;font-size:14px;color:var(--text);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:10px}
+.who-card p{font-size:14px;font-weight:500;color:var(--muted);line-height:1.6}
+.pricing-wrap{background:var(--bg2);border:1px solid var(--green-border);padding:40px;position:relative;overflow:hidden}
+.pricing-wrap::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--green);box-shadow:0 0 12px rgba(0,255,65,0.6)}
+.pricing-wrap::after{content:'COHORT_01';position:absolute;top:16px;right:24px;font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.15em}
+.price-num{font-family:'VT323',monospace;font-size:100px;color:var(--green);line-height:1;text-shadow:0 0 30px rgba(0,255,65,0.3);margin-bottom:4px}
+.price-was{font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--muted);text-decoration:line-through;margin-bottom:28px}
+.includes{display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.inc-row{display:flex;align-items:flex-start;gap:12px;font-size:15px;font-weight:600;color:var(--text)}
+.inc-check{font-family:'Share Tech Mono',monospace;color:var(--green);font-size:12px;margin-top:2px;flex-shrink:0}
+.urgency{background:rgba(255,68,68,0.06);border:1px solid rgba(255,68,68,0.25);padding:10px 16px;font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--red);letter-spacing:0.05em;margin-bottom:24px}
+.btn-wa{display:flex;align-items:center;justify-content:center;gap:10px;background:#25d366;color:#020602;font-family:'Share Tech Mono',monospace;font-size:14px;font-weight:700;padding:16px 32px;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;transition:box-shadow 0.2s,transform 0.1s;margin-bottom:12px}
+.btn-wa:hover{box-shadow:0 0 20px rgba(37,211,102,0.4);transform:translateY(-1px)}
+.wa-note{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--muted);text-align:center;letter-spacing:0.05em}
+.manifesto{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--green);padding:32px;margin-top:40px}
+.manifesto p{font-family:'Share Tech Mono',monospace;font-size:13px;color:var(--muted);line-height:2;letter-spacing:0.03em}
+.manifesto p strong{color:var(--green)}
+.meetup-card{display:flex;gap:20px;align-items:flex-start;background:var(--bg3);border:1px solid var(--border);padding:24px 28px;margin-top:2px}
+.meetup-glyph{font-family:'VT323',monospace;font-size:40px;color:var(--green);flex-shrink:0}
+.meetup-card h3{font-family:'Share Tech Mono',monospace;font-size:13px;color:var(--text);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px}
+.meetup-card p{font-size:14px;font-weight:500;color:var(--muted);line-height:1.6}
+footer{border-top:1px solid var(--border);padding:32px 0}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer-logo{font-family:'VT323',monospace;font-size:24px;color:var(--green);text-shadow:0 0 10px rgba(0,255,65,0.3)}
+.footer-info{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--muted);text-align:right;line-height:1.8}
+@media(max-width:640px){.who-grid{grid-template-columns:1fr}.hero h1{font-size:72px}.stats-row{max-width:100%}.pricing-wrap{padding:28px 20px}.nav-links{display:none}.hero-bg-text{display:none}.day-num-col{width:52px}.day-num-txt{font-size:28px}}
+</style>
+</head>
+<body>
+
+<div class="venue-bar">
+  [ LOCATION: DBAIEH, LEBANON ] &nbsp;·&nbsp; [ VENUE ANNOUNCED: MID-JUNE ] &nbsp;·&nbsp; [ DATES: JUL 4 · 11 · 18 · 25 ] &nbsp;·&nbsp; [ TIME: 12:00–15:00 ]
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">CYPHERPUNK_WORKSHOP</a>
+    <div class="nav-links">
+      <a href="#program">program</a>
+      <a href="#pricing">pricing</a>
+      <a href="#register">register</a>
+    </div>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-bg-text">CRYPTO</div>
+  <div class="container">
+    <div class="terminal-prompt">initializing session_01 — july_04_2025<span class="blink"></span></div>
+    <h1>CYPHER<span class="dim">PUNK</span><br>WORK<span class="dim">SHOP</span></h1>
+    <div class="hero-sub-title">Build. Trade. Automate. Own your money.</div>
+    <p class="hero-desc">4 Saturdays. Zero slides. Live bots, live markets, live code. Everything the financial system doesn't want you to know — and the tools to act on it.</p>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-val">4</div><div class="stat-key">sessions</div></div>
+      <div class="stat-box"><div class="stat-val">12h</div><div class="stat-key">live code</div></div>
+      <div class="stat-box"><div class="stat-val">20</div><div class="stat-key">seats max</div></div>
+      <div class="stat-box"><div class="stat-val">$600</div><div class="stat-key">cohort_01</div></div>
+    </div>
+    <div class="cta-row">
+      <a href="https://wa.me/96170088777?text=Hello!%20I%20want%20to%20register%20for%20the%20Cypherpunk%20Workshop%20%E2%80%94%20July%204%2C%20Dbaieh%2C%20Lebanon.%0A%0AMy%20name%3A%20%0AMy%20background%3A%20%0AWhy%20I%20want%20to%20join%3A" target="_blank" class="btn-primary">→ Register via WhatsApp</a>
+      <div class="cta-warn"><strong>20 seats only.</strong><br>Next cohort: $1,200.</div>
+    </div>
+  </div>
+</div>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <div class="ticker-item">DEX_BOTS <span class="up">▲</span></div><div class="ticker-item"><span class="sep">///</span></div>
+    <div class="ticker-item">LIQUIDATION_BOTS <span class="up">▲</span></div><div class="ticker-item"><span class="sep">///</span></div>
+    <div class="ticker-item">ARKHAM_INTELLIGENCE <span class="up">▲</span></div><div class="ticker-item"><span class="sep">///</span></div>
+    <div class="ticker-item">VIRTUALS_PROTOCOL <span class="up">▲</span></div><div class="ticker-item"><span class="sep">///</span></div>
+    <div class="ticker-item">MCP_SERVERS <span class="up">▲</span></div><div class="ticker-item"><span class="sep">///</span></div>
+    <div class="ticker-item">HYPERLIQUID <span class="up">▲</span></div><div class="ticker-item"><span class="sep">///</span></div>
+    <div class="ticker-item">DUNE_ANALYTICS <span class="up">▲</span></div><div class="ticker-item"><span class="sep">///</span></div>
+    <div class="ticker-item">MEMECOINS <span class="up">▲</span></div><div class="ticker-item"><span class="sep">///</span></div>
+    <div class="ticker-item">PREDICTION_MARKETS <span class="up">▲</span></div><div class="ticker-item"><span class="sep">///</span></div>
+    <div class="ticker-item">VALIDATOR_ECONOMICS <span class="up">▲</span></div><div class="ticker-item"><span class="sep">///</span></div>
+    <div class="ticker-item">AI_AGENTS <span class="up">▲</span></div><div class="ticker-item"><span class="sep">///</span></div>
+    <div class="ticker-item">RWA_LENDING <span class="up">▲</span></div><div class="ticker-item"><span class="sep">///</span></div>
+    <div class="ticker-item">DEX_BOTS <span class="up">▲</span></div><div class="ticker-item"><span class="sep">///</span></div>
+    <div class="ticker-item">LIQUIDATION_BOTS <span class="up">▲</span></div><div class="ticker-item"><span class="sep">///</span></div>
+    <div class="ticker-item">ARKHAM_INTELLIGENCE <span class="up">▲</span></div><div class="ticker-item"><span class="sep">///</span></div>
+    <div class="ticker-item">VIRTUALS_PROTOCOL <span class="up">▲</span></div><div class="ticker-item"><span class="sep">///</span></div>
+    <div class="ticker-item">MCP_SERVERS <span class="up">▲</span></div><div class="ticker-item"><span class="sep">///</span></div>
+    <div class="ticker-item">HYPERLIQUID <span class="up">▲</span></div><div class="ticker-item"><span class="sep">///</span></div>
+    <div class="ticker-item">DUNE_ANALYTICS <span class="up">▲</span></div><div class="ticker-item"><span class="sep">///</span></div>
+    <div class="ticker-item">MEMECOINS <span class="up">▲</span></div><div class="ticker-item"><span class="sep">///</span></div>
+    <div class="ticker-item">AI_AGENTS <span class="up">▲</span></div><div class="ticker-item"><span class="sep">///</span></div>
+    <div class="ticker-item">RWA_LENDING <span class="up">▲</span></div><div class="ticker-item"><span class="sep">///</span></div>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="sec-tag">manifesto</div>
+    <div class="manifesto">
+      <p>
+        <strong>Privacy is not a crime.</strong> Code is speech. Decentralization is power.<br>
+        The old financial system was built to keep you out.<br>
+        DeFi was built to let you in — if you know how to use it.<br><br>
+        <strong>This workshop is not a course.</strong> It is an initiation.<br>
+        You will write bots that trade while you sleep.<br>
+        You will track wallets that move billions.<br>
+        You will build agents that execute without permission.<br><br>
+        <strong>No slides. No theory. No gatekeeping.</strong><br>
+        Just you, a terminal, and the knowledge to be dangerous.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="program">
+  <div class="container">
+    <div class="sec-tag">program</div>
+    <h2 class="sec-title">FOUR SESSIONS.<br>ONE MISSION.</h2>
+    <p class="sec-body">No fixed schedule inside each session. The instructor adapts in real time. If something breaks, we fix it live. If a market moves, we react live.</p>
+    <div class="days">
+      <div class="day">
+        <div class="day-inner">
+          <div class="day-num-col"><div class="day-num-txt">01</div></div>
+          <div class="day-body">
+            <div class="day-title">MONEY RAILS &amp; DEFI FROM ZERO TO DANGEROUS</div>
+            <div class="day-desc">Wallets, keys, gas. DEXs, AMMs, liquidity pools. RWA lending protocols. Staking &amp; impermanent loss. KYC in DeFi — what's required vs what's a myth. Legality &amp; jurisdiction. Wallet abstraction ERC-4337. Ends with a live DEX swap using real funds.</div>
+            <div class="day-tags">
+              <span class="tag">defi fundamentals</span><span class="tag">rwa lending</span><span class="tag">staking</span><span class="tag">kyc &amp; legality</span>
+              <span class="tag tag-live"><span class="ldot"></span>live: dex swap</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="day">
+        <div class="day-inner">
+          <div class="day-num-col"><div class="day-num-txt">02</div></div>
+          <div class="day-body">
+            <div class="day-title">ON-CHAIN INTELLIGENCE &amp; AI AGENTS</div>
+            <div class="day-desc">Reading on-chain data. Dune Analytics — queries &amp; dashboards. Arkham Intelligence — tracking wallets, following smart money. Mixers &amp; privacy tools. Virtuals Protocol &amp; autonomous AI agents. MCP servers — built from scratch in Node.js. Are these agents profitable? We run the numbers live.</div>
+            <div class="day-tags">
+              <span class="tag">dune analytics</span><span class="tag">arkham</span><span class="tag">virtuals + ai agents</span><span class="tag">aptos · sui · solana</span>
+              <span class="tag tag-live"><span class="ldot"></span>live: mcp server</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="day">
+        <div class="day-inner">
+          <div class="day-num-col"><div class="day-num-txt">03</div></div>
+          <div class="day-body">
+            <div class="day-title">BOT BUILDING — AUTOMATE OR GET AUTOMATED</div>
+            <div class="day-desc">Trading bot architecture in Node.js &amp; Python. Liquidation bots. Prediction market bots on Polymarket. Memecoin sniping — launch detection, rug filters, exit logic. Hyperliquid perps &amp; API trading. Validator node economics. We deploy a live DEX swap bot from scratch.</div>
+            <div class="day-tags">
+              <span class="tag">liquidation bots</span><span class="tag">prediction markets</span><span class="tag">memecoin sniping</span><span class="tag">hyperliquid</span>
+              <span class="tag tag-live"><span class="ldot"></span>live: deploy a bot</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="day">
+        <div class="day-inner">
+          <div class="day-num-col"><div class="day-num-txt">04</div></div>
+          <div class="day-body">
+            <div class="day-title">ADVANCED DEFI, SECURITY &amp; THE FULL STACK LOOP</div>
+            <div class="day-desc">DApp architecture — ethers.js, viem, web3.py. Splitting contracts &amp; payment splitters. Security — reentrancy, flash loans, oracle manipulation. Portfolio strategy, sizing, hedging. Memecoins lifecycle. Bridging risks. Final capstone: AI agent triggers MCP server triggers bot triggers live trade.</div>
+            <div class="day-tags">
+              <span class="tag">smart contract security</span><span class="tag">portfolio strategy</span><span class="tag">memecoins</span><span class="tag">bridging</span>
+              <span class="tag tag-live"><span class="ldot"></span>live: agent → bot → trade</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="meetup-card">
+      <div class="meetup-glyph">//</div>
+      <div>
+        <h3>post-program meetup — included</h3>
+        <p>After all 4 sessions, one final gathering. No agenda. Open laptops. We discuss what to build next — collaborations, strategies, next cohort. Every participant invited. No extra cost.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="sec-tag">who</div>
+    <h2 class="sec-title">THIS IS NOT FOR EVERYONE.<br>IT IS FOR YOU.</h2>
+    <p class="sec-body">No crypto background needed. Curiosity and a laptop required. This moves fast.</p>
+    <div class="who-grid">
+      <div class="who-card"><div class="who-glyph">&gt;_</div><h3>developers</h3><p>You write code. You want to point it at money. Bot building starts day 3. You leave with working, deployable code.</p></div>
+      <div class="who-card"><div class="who-glyph">~/</div><h3>traders</h3><p>You trade manually. You want to stop. We build a bot that trades while you sleep — on day 3, live, in front of you.</p></div>
+      <div class="who-card"><div class="who-glyph">##</div><h3>founders</h3><p>Building a DeFi product. You need to understand what you're building on — from the chain up, not from the docs down.</p></div>
+      <div class="who-card"><div class="who-glyph">?!</div><h3>the curious</h3><p>You've heard of DeFi, NFTs, bots. You want to actually understand. Come hungry. Leave dangerous.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="container">
+    <div class="sec-tag">pricing</div>
+    <h2 class="sec-title">$600 NOW.<br>$1,200 NEXT ROUND.</h2>
+    <div class="pricing-wrap">
+      <div class="price-num">$600</div>
+      <div class="price-was">// next cohort: $1,200 — this price will not return</div>
+      <div class="includes">
+        <div class="inc-row"><span class="inc-check">[✓]</span> 4 × 3-hour live sessions — 12 hours total</div>
+        <div class="inc-row"><span class="inc-check">[✓]</span> All code written live — yours to keep and ship</div>
+        <div class="inc-row"><span class="inc-check">[✓]</span> Private group access throughout the program</div>
+        <div class="inc-row"><span class="inc-check">[✓]</span> Post-program meetup — continued development &amp; Q&amp;A</div>
+        <div class="inc-row"><span class="inc-check">[✓]</span> Direct access to the instructor between sessions</div>
+      </div>
+      <div class="urgency">⚠ WARNING: 20 seats only — once filled, registration closes permanently for this cohort.</div>
+      <div id="register">
+        <a href="https://wa.me/96170088777?text=Hello!%20I%20want%20to%20register%20for%20the%20Cypherpunk%20Workshop%20%E2%80%94%20July%204%2C%20Dbaieh%2C%20Lebanon.%0A%0AMy%20name%3A%20%0AMy%20background%3A%20%0AWhy%20I%20want%20to%20join%3A" target="_blank" class="btn-wa">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Register on WhatsApp
+        </a>
+        <div class="wa-note">// tap to open WhatsApp → message is pre-filled → just send</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">CYPHERPUNK_WORKSHOP</div>
+      <div class="footer-info">DBAIEH, LEBANON &nbsp;·&nbsp; VENUE: MID-JUNE<br>JUL 04 · 11 · 18 · 25 &nbsp;·&nbsp; 12:00–15:00 &nbsp;·&nbsp; 20 SEATS &nbsp;·&nbsp; $600</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
